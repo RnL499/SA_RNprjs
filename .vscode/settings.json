@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^d:\\\\SAprjs\\\\\\.venv\\\\Scripts\\\\python\\.exe manage\\.py check$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

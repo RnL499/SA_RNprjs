@@ -1,0 +1,50 @@
+logs:
+  - date: '2026-06-09'
+    categories:
+      - name: 'UIUX interface 實作化'
+        actions:
+          - type: 'MODIFY'
+            file: 'templates/base.html'
+            details: '將共用母版改成 UIUX 內頁常見的深色側欄 + 卡片式內容區結構，讓介面真正對齊 UIUX HTML 範本。'
+      - name: 'UIUX interface 對齊'
+        actions:
+          - type: 'MODIFY'
+            file: 'templates/base.html'
+            details: '將共用母版調整為更貼近 UIUX 資料夾既有介面語言，新增資訊條、內容標題區與 page_title/page_description 區塊。'
+      - name: '全站共用母版 (Base Layout)'
+        actions:
+          - type: 'NEW'
+            file: 'templates/base.html'
+            details: '建立可供所有頁面繼承的全站共用母版，使用 HTML5 + Bootstrap 5 CDN，含響應式 Navbar、內容容器與可擴充區塊。'
+          - type: 'MODIFY'
+            file: 'studentsys/settings.py'
+            details: '將 Django templates DIRS 指向 BASE_DIR/templates，確保 base.html 可被模板引擎正確載入。'
+      - name: '專案結構與設定'
+        actions:
+          - type: 'NEW'
+            file: '__init__.py'
+            details: '新增至專案根目錄，使 Django 可將根目錄視為一個可載入的 App。'
+          - type: 'MODIFY'
+            file: 'studentsys/settings.py'
+            details: '在 sys.path 中插入專案父目錄，並在 INSTALLED_APPS 中註冊 SAprjs，調整 ALLOWED_HOSTS 為 [*] 以利本地測試。'
+      - name: '資料庫模型 (Models)'
+        actions:
+          - type: 'NEW'
+            file: 'models.py'
+            details: '根據 ERD 建立 Role, Department, User, Semester, CourseCatalog, CourseOffering, Enrollment, Grade 完整資料表結構，設定正確的 ForeignKey 與 CASCADE/SET_NULL 刪除約束。'
+          - type: 'DELETE'
+            file: 'models.py'
+            details: '移除先前誤加的運行時寫檔 Signal 邏輯。'
+      - name: '後台管理註冊'
+        actions:
+          - type: 'NEW'
+            file: 'admin.py'
+            details: '註冊所有資料庫模型至 Django 管理後台，配置顯示欄位、搜尋欄位與過濾器。'
+      - name: '資料庫遷移與測試'
+        actions:
+          - type: 'EXECUTE'
+            details: '執行 makemigrations 產生 0001_initial 與 0002_delete_aiagentlog 遷移檔。'
+          - type: 'EXECUTE'
+            details: '執行 migrate 將模型結構正式套用至本地 SQLite 資料庫 (db.sqlite3)。'
+          - type: 'EXECUTE'
+            details: '執行 check 驗證系統配置無錯誤。'
